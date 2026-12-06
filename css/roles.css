@@ -1,0 +1,68 @@
+/* Role-based Color Variables */
+:root {
+    /* Seller Colors */
+    --seller-primary: #2E7D32; /* Deep Green */
+    --seller-secondary: #4E342E; /* Earth */
+    --seller-bg: #F1F8E9;
+    
+    /* Buyer Colors */
+    --buyer-primary: #66BB6A; /* Fresh Green */
+    --buyer-secondary: #FF9800; /* Orange */
+    --buyer-bg: #FAFAFA;
+    
+    /* Admin Colors */
+    --admin-primary: #1976D2; /* Blue */
+    --admin-secondary: #37474F; /* Grey */
+    --admin-bg: #ECEFF1;
+    
+    /* Visitor/Public Colors */
+    --visitor-primary: #0288D1; /* Light Blue */
+    --visitor-secondary: #B3E5FC;
+}
+
+/* Seller Theme Classes */
+body.role-seller {
+    --primary-color: var(--seller-primary);
+    --secondary-color: var(--seller-secondary);
+    background-color: var(--seller-bg);
+}
+.text-seller-primary { color: var(--seller-primary) !important; }
+.bg-seller-primary { background-color: var(--seller-primary) !important; }
+.btn-seller { background-color: var(--seller-primary); color: white; }
+.btn-seller:hover { background-color: #1B5E20; color: white; }
+
+/* Buyer Theme Classes */
+body.role-buyer {
+    --primary-color: var(--buyer-primary);
+    --secondary-color: var(--buyer-secondary);
+    background-color: var(--buyer-bg);
+}
+.text-buyer-primary { color: var(--buyer-primary) !important; }
+.bg-buyer-primary { background-color: var(--buyer-primary) !important; }
+.btn-buyer { background-color: var(--buyer-primary); color: white; }
+.btn-buyer:hover { background-color: #43A047; color: white; }
+
+/* Admin Theme Classes */
+body.role-admin {
+    --primary-color: var(--admin-primary);
+    --secondary-color: var(--admin-secondary);
+    --accent-color: #607D8B; /* Blue Grey */
+    background-color: var(--admin-bg);
+}
+
+/* Specific Card Styles for Welcome Page */
+.card-seller { border-top: 5px solid var(--seller-primary); }
+.card-seller .role-icon, .card-seller .role-title { color: var(--seller-primary); }
+.card-seller:hover { background-color: var(--seller-bg); }
+
+.card-buyer { border-top: 5px solid var(--buyer-primary); }
+.card-buyer .role-icon, .card-buyer .role-title { color: var(--buyer-primary); }
+.card-buyer:hover { background-color: var(--buyer-bg); }
+
+.card-admin { border-top: 5px solid var(--admin-primary); }
+.card-admin .role-icon, .card-admin .role-title { color: var(--admin-primary); }
+.card-admin:hover { background-color: var(--admin-bg); }
+
+.card-visitor { border-top: 5px solid var(--visitor-primary); }
+.card-visitor .role-icon, .card-visitor .role-title { color: var(--visitor-primary); }
+.card-visitor:hover { background-color: #E1F5FE; }
