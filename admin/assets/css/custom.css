@@ -1,0 +1,123 @@
+:root {
+    --primary-color: #1B5E20;       /* Deep Green */
+    --secondary-color: #6B8E23;     /* Olive / Earth Green */
+    --bg-color: #F7F8F3;            /* Soft Off-White */
+    --accent-color: #F9A825;        /* Warm Amber */
+    --text-color: #2E2E2E;          /* Charcoal Gray */
+    --admin-color: #263238;         /* Muted Dark Blue */
+}
+
+/* Admin Panel Overrides */
+body, .content-wrapper {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* Navbar / Header */
+.main-header {
+    background-color: var(--admin-color) !important;
+    color: #fff !important;
+}
+
+.main-header .navbar-nav .nav-link {
+    color: rgba(255,255,255,0.8) !important;
+}
+
+.main-header .navbar-nav .nav-link:hover {
+    color: #fff !important;
+}
+
+/* Sidebar */
+.main-sidebar {
+    background-color: var(--admin-color) !important;
+}
+
+.nav-sidebar .nav-item .nav-link.active {
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+.nav-sidebar .nav-item .nav-link {
+    color: #c2c7d0 !important;
+}
+
+.nav-sidebar .nav-item .nav-link:hover {
+    background-color: rgba(255,255,255,0.1) !important;
+    color: #fff !important;
+}
+
+.brand-link {
+    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Cards */
+.card {
+    background-color: #fff;
+    box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2);
+    border-top: 3px solid var(--secondary-color);
+}
+
+.card-primary.card-outline {
+    border-top: 3px solid var(--primary-color);
+}
+
+.card-success.card-outline {
+    border-top: 3px solid var(--secondary-color);
+}
+
+.card-warning.card-outline {
+    border-top: 3px solid var(--accent-color);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover {
+    background-color: #144a17 !important;
+    border-color: #144a17 !important;
+}
+
+.btn-success {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+.btn-warning {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    color: #fff !important;
+}
+
+/* Small Boxes */
+.small-box.bg-info {
+    background-color: var(--secondary-color) !important;
+}
+
+.small-box.bg-success {
+    background-color: var(--primary-color) !important;
+}
+
+.small-box.bg-warning {
+    background-color: var(--accent-color) !important;
+    color: #fff !important;
+}
+
+.small-box.bg-danger {
+    background-color: #d32f2f !important;
+}
+
+/* Text */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-success {
+    color: var(--secondary-color) !important;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}

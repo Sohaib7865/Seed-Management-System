@@ -1,0 +1,257 @@
+/* Scoped CSS for Wassiyati Video Section in Buyer Page */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Lexend:wght@300;400;500;700&family=Overpass:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Round');
+
+.wassiyati-video-section {
+    --prime: #4987C4;
+    --secnd: #9e3350;
+    font-family: 'Lexend', sans-serif;
+    padding-bottom: 4rem; /* pb-16 */
+    padding-left: 0.75rem; /* px-3 */
+    padding-right: 0.75rem;
+    background: transparent; /* Ensure it blends with parent */
+}
+
+.wassiyati-video-section * {
+    box-sizing: border-box;
+}
+
+.wassiyati-video-section .container {
+    /* Rely on Bootstrap's container but ensure no conflict */
+}
+
+.wassiyati-flex-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* gap-6 */
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-flex-wrapper {
+        flex-direction: row;
+    }
+}
+
+/* Main Video Block */
+.wassiyati-video-block {
+    width: 100%;
+    position: relative;
+    height: 500px;
+    border-radius: 50px;
+    background-color: #dbeafe; /* bg-blue-100 */
+    overflow: hidden; /* Ensure rounded corners clip content */
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-video-block {
+        width: 100%; /* lg:w-4/5 changed to 100% since side images are gone */
+    }
+}
+
+.wassiyati-video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50px;
+    position: relative;
+    display: block;
+}
+
+/* Ripple & Play Button */
+.wassiyati-ripple-container {
+    position: absolute;
+    z-index: 10;
+    top: 33.333333%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border-radius: 9999px; /* rounded-full */
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-ripple-container {
+        top: 50%;
+    }
+}
+
+/* Ripple Animation */
+.wassiyati-ripple-container::before,
+.wassiyati-ripple-container::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    z-index: -1;
+    animation: wassiyati-ripple 2s infinite ease-out;
+}
+.wassiyati-ripple-container::after {
+    animation-delay: 1s;
+}
+
+@keyframes wassiyati-ripple {
+    0% { width: 100%; height: 100%; opacity: 0.8; }
+    100% { width: 200%; height: 200%; opacity: 0; }
+}
+
+.wassiyati-play-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: black;
+    border-radius: 9999px;
+    text-decoration: none !important;
+}
+.wassiyati-play-btn:hover {
+    color: black;
+}
+
+.wassiyati-play-icon {
+    transform: scale(2);
+    font-size: 24px;
+}
+
+/* Overlay */
+.wassiyati-overlay {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.29); /* #ffffff4a */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 50px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Allow clicks to pass through if needed, but video needs to be clicked? Actually play button is above overlay? No, play button is z-10, overlay is z-0 or absolute? */
+}
+/* In HTML: ripple is z-10. Overlay is absolute top-0 left-0. It comes after video but before content? 
+   Wait, HTML order: video, ripple (z-10), overlay (no z-index specified but after ripple?), content.
+   Actually overlay comes AFTER ripple in HTML source in wassiyati.
+   <div class="ripple ..."></div>
+   <div class="... overlay ..."></div>
+   If overlay is after ripple and has absolute, it might cover ripple if z-index is not handled.
+   Wassiyati source: ripple has z-10. Overlay has no z-index but absolute. Default z-index is auto (0). So ripple (10) should be above overlay.
+*/
+
+/* Content Box */
+.wassiyati-video-content {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+    padding: 1rem;
+    border-top-right-radius: 50px;
+    border-bottom-left-radius: 50px; /* Inherited from parent's overflow hidden but let's be explicit if needed */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.wassiyati-video-block:hover .wassiyati-video-content {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+    .wassiyati-video-content {
+        width: 40%; /* xl:w-2/5 */
+    }
+}
+
+.wassiyati-step-badge {
+    background-color: #4987C4;
+    width: fit-content;
+    padding: 0.25rem 1rem;
+    color: white;
+    border-radius: 1.5rem; /* rounded-3xl */
+    position: relative;
+    z-index: 10;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.wassiyati-content-title {
+    font-size: 1.875rem; /* text-3xl */
+    line-height: 2.25rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: #4987C4;
+}
+
+.wassiyati-content-desc {
+    position: relative;
+    z-index: 10;
+    color: #333;
+    font-weight: 300; /* font-light? In tailwind it was font-light in some places but not explicitly on p here, wait: <p class='relative z-10' ...> no font-light class. It inherits. Body has Lexend. */
+}
+
+/* Right Side Images */
+.wassiyati-side-images {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-side-images {
+        width: 20%; /* lg:w-1/5 */
+    }
+}
+
+.wassiyati-image-group {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-image-group {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.wassiyati-puzzle-img {
+    width: 8rem; /* w-32 */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-puzzle-img {
+        transform: rotate(90deg);
+    }
+}
+
+.wassiyati-puzzle-img-2 {
+    margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+    .wassiyati-puzzle-img-2 {
+        margin-top: -35px;
+    }
+    .wassiyati-image-group:hover .wassiyati-puzzle-img-2 {
+        margin-top: 0;
+    }
+}

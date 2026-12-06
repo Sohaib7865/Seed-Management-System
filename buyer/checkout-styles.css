@@ -1,0 +1,66 @@
+:root {
+    --primary-color: #4987C4;       /* Wassiyati Blue */
+    --secondary-color: #9e3350;     /* Wassiyati Burgundy */
+    --accent-color: #d0e7ff;        /* Light Blue */
+    --bg-color: #ffffff;            /* White */
+    --text-color: #333333;
+}
+
+body {
+    font-family: 'Lexend', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Overpass', sans-serif !important;
+}
+
+/* Confirmation box styling matching Wassiyati */
+.confirmation-box {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 5px 45px rgba(0, 0, 0, .1);
+    padding: 40px;
+    margin-top: 30px;
+}
+
+.confirmation-header h3 {
+    color: var(--primary-color);
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+.success-icon {
+    font-size: 80px;
+    color: var(--secondary-color); /* Use burgundy for success icon */
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 9999px;
+    padding: 10px 30px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.customer-info h4, .order-details h4 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.table thead th {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.table tbody tr:nth-of-type(odd) {
+    background-color: rgba(73, 135, 196, 0.05);
+}
